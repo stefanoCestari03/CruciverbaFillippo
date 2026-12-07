@@ -357,7 +357,7 @@ function updateScore() {
   const el = $("#score");
   if (!done) { el.textContent = ""; return; }
   let msg = `Punteggio: ${ok}/${done}`;
-  if (done === QUIZ.length) msg += ok === QUIZ.length ? " — Conosci Filippo meglio di sua madre." : ok >= 5 ? " — Amico vero." : " — Ma lo conosci davvero?";
+  if (done === QUIZ.length) msg += ok === QUIZ.length ? " — Conosci Filippo meglio di sua madre." : ok >= Math.ceil(QUIZ.length * .6) ? " — Amico vero." : " — Ma lo conosci davvero?";
   el.textContent = msg;
 }
 

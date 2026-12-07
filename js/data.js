@@ -104,5 +104,9 @@ export const QUIZ = [
   ["Alla Tangherfest, Filippo è sulle spalle di Rava.", "Rava lo ha scaraventato a terra e da lì è nato \"culo tangher\"", "Rava lo ha posato con delicatezza e lui ha vinto il torneo"],
   ["La doccia durante la vacanza a Pag.", "Sul suo iPhone è comparsa una notifica con un titolo da film per adulti e l'hanno visto tutti", "Sul suo iPhone è comparsa la notifica di un'e-mail dell'università e nessuno ha visto niente"],
   ["Il privé nel night club a Tenerife.", "Filippo, ubriaco, si è fatto lanciare le mutandine", "Filippo, sobrio come un monaco, ha lasciato una mancia da 200 euro"],
-  ["La festa dell'uva 2024, in macchina.", "Filippo ha vomitato nella Mercedes del Cesta", "Filippo ha vomitato nella Panda di Bortol"]
+  ["La festa dell'uva 2024, in macchina.", "Filippo ha vomitato nella Mercedes del Cesta", "Filippo ha vomitato nella Panda di Bortol"],
+  ["Alla Voliera, una bustina di snus troppo potente.", "Ha steso il buttafuori della Voliera", "Ha steso Filippo, che si è addormentato sul divanetto"],
+  ["A Pampeago, il marchio di snus del gruppo.", "Era il Cobra, che morde più di un serpente", "Era il Pitone, delicato come una caramella alla menta"],
+  ["Poco prima di partire per Tenerife.", "Filippo si è rotto il polso, ma è partito lo stesso", "Filippo ha perso il passaporto e ha rischiato di restare a casa"],
+  ["Bagno in mare di notte, a Zante e a Tenerife.", "Distratto da alcune ragazze, gli hanno rubato il telefono", "Distratto da alcune ragazze, ha perso le chiavi della macchina"]
 ];
