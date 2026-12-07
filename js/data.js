@@ -17,9 +17,9 @@ export const WORDS = [
   },
   {
     n: 2, d: "A", w: "NURSE", r: 2, c: 0, icon: "cross", place: "Pag",
-    clue: "\"I'm a ___, Pag!\": urlato dopo aver cercato di salvare Cesta dalla rissa coi buttafuori.",
-    title: "I'm a nurse, Pag!",
-    story: "Pag, Croazia. Cesta finisce in mezzo a una rissa con i buttafuori e Filippo si butta dentro per tirarlo fuori. Risultato: le prende anche lui. Ma prima, con la dignità del vero professionista sanitario, urla la frase leggendaria: «I'm a nurse, Pag!». Il giuramento l'ha fatto lì, prima ancora della laurea."
+    clue: "\"I'm a ___!\": urlato a Pag dopo aver cercato di salvare Cesta dalla rissa coi buttafuori.",
+    title: "I'm a nurse!",
+    story: "Pag, Croazia. Cesta finisce in mezzo a una rissa con i buttafuori e Filippo si butta dentro per tirarlo fuori. Risultato: le prende anche lui. Ma prima, con la dignità del vero professionista sanitario, urla la frase leggendaria: «I'm a nurse!». Il giuramento l'ha fatto lì, prima ancora della laurea."
   },
   {
     n: 3, d: "D", w: "SNUS", r: 2, c: 3, icon: "zap", place: "La Voliera",
@@ -97,7 +97,7 @@ export const WORDS = [
 
 // "Trova la falsa": [contesto, frase vera, frase falsa]
 export const QUIZ = [
-  ["La rissa coi buttafuori: Filippo cerca di salvare Cesta e urla qualcosa prima di prenderle anche lui.", "Ha urlato \"I'm a nurse, Pag!\"", "Ha urlato \"Sono un medico, lasciatelo stare!\""],
+  ["La rissa coi buttafuori: Filippo cerca di salvare Cesta e urla qualcosa prima di prenderle anche lui.", "Ha urlato \"I'm a nurse!\"", "Ha urlato \"Sono un medico, lasciatelo stare!\""],
   ["Dopo la festa alla Motta a Bardolino, Filippo esce ubriaco e grida qualcosa sul lungolago.", "\"Va weee, Pippi Calzelunghe!\"", "\"Va weee, Heidi Calzelunghe!\""],
   ["Al bar Filippo si rivolge al barista per ordinare da bere.", "\"Dai barbagianni, dammi na birra!\"", "\"Dai gufo reale, dammi un chupito!\""],
   ["A Pampeago, la ragazza che sembrava una maestra di sci.", "L'ha salvata in rubrica come \"FQ\" con il camion dei pompieri e la faccina triste", "L'ha salvata in rubrica come \"Maestra Sci\" con la faccina innamorata"],
