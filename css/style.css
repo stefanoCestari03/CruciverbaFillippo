@@ -78,7 +78,7 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--red));-webkit-backgro
 
 .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
 .tools button{border:1px solid #ffffff22;background:#ffffff0d;border-radius:12px;padding:7px 2px;font-size:.72rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
-.tools button i{font-style:normal;font-size:1.1rem}
+.tools button .ico{width:19px;height:19px;margin-bottom:2px}
 .tools button:active{background:#ffffff26}
 
 /* ---------- KEYBOARD ---------- */
@@ -102,12 +102,15 @@ details.danger button{margin:6px 4px;border:1px solid #ffffff33;background:trans
 .face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px;
   display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px -14px #000}
 .front{background:linear-gradient(155deg,#3b2f85,#1b1640);border:1px solid #ffffff22;justify-content:space-between}
-.front .emo{font-size:2.6rem;filter:drop-shadow(0 6px 10px #0008)}
+.front .emo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff22;color:var(--gold)}
+.front .emo .ico{width:30px;height:30px}
+.front .hint{display:flex;align-items:center;gap:5px}
+.front .hint .ico{width:13px;height:13px}
 .front .place{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:600}
 .front .w{font-family:Fraunces,serif;font-weight:800;font-size:1.05rem;word-break:break-word;letter-spacing:.04em}
 .front .hint{font-size:.72rem;color:var(--muted)}
 .card.locked .front{background:repeating-linear-gradient(45deg,#1c1838 0 10px,#211c44 10px 20px);}
-.card.locked .emo{filter:grayscale(1) blur(3px);opacity:.5}
+.card.locked .emo{color:#6f6894;filter:blur(2px);opacity:.6}
 .card.locked .w{color:#6f6894;letter-spacing:.2em}
 .back{transform:rotateY(180deg);background:var(--tile);color:var(--tile-ink);overflow-y:auto}
 .back h4{font-size:1rem;margin-bottom:6px;color:#8a1c2b}
@@ -130,7 +133,8 @@ details.danger button{margin:6px 4px;border:1px solid #ffffff33;background:trans
 .opt.fake{background:#e63946;border-color:#e63946;color:#fff;transform:rotateX(360deg)}
 .opt.real{background:#2ec4b6;border-color:#2ec4b6;color:#062b27}
 .opt .lbl{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:2px;opacity:.9}
-.fb{margin-top:10px;font-weight:600;font-size:.9rem;min-height:1.2em}
+.fb{margin-top:10px;font-weight:600;font-size:.9rem;min-height:1.2em;display:flex;align-items:center;gap:6px}
+.fb .ico{width:18px;height:18px;flex-shrink:0}.fb.ok .ico{color:var(--teal)}.fb.ko .ico{color:var(--red)}
 .score{text-align:center;font-family:Fraunces,serif;font-size:1.4rem;font-weight:800;margin:20px 0}
 
 .footer{text-align:center;padding:30px 16px calc(40px + var(--safe-b));color:var(--muted)}
@@ -154,13 +158,14 @@ dialog::backdrop{background:#05040fcc;backdrop-filter:blur(4px)}
 .sheet-body li.done::after{content:" ✓"}
 .sheet-body h4{color:var(--muted);font-family:Inter,sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.14em}
 .story-dlg .sheet-body,.win-dlg .sheet-body{text-align:center}
-.big-emoji{font-size:4rem;animation:float 3s ease-in-out infinite}
+.big-icon{width:84px;height:84px;margin:4px auto 10px;border-radius:24px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(150deg,#ffffff1a,#ffffff05);border:1px solid #ffffff26;animation:float 3s ease-in-out infinite}
+.big-icon .ico{width:44px;height:44px}
 @keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
-.unlocked{color:var(--teal);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;margin:4px 0}
+.unlocked{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--teal);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;margin:4px 0}
 .sd-word{font-size:1.9rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
 #sdTitle{margin:6px 0 10px;font-size:1.2rem;font-family:Fraunces,serif;text-transform:none;letter-spacing:0;color:var(--ink)}
 #sdStory{text-align:left;color:#e5e0f7;font-size:.95rem}
-.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.tag{display:flex;align-items:center;gap:5px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}
 .win-dlg h3{font-size:2rem;margin:6px 0}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,120px);background:#fff;color:#000;padding:10px 18px;border-radius:999px;
@@ -174,3 +179,13 @@ dialog::backdrop{background:#05040fcc;backdrop-filter:blur(4px)}
   .tools button{font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.card{opacity:1;transform:none;translate:none}}
+
+/* ---------- ICONE ---------- */
+.ico{width:1.1em;height:1.1em;flex-shrink:0;vertical-align:-.18em}
+#topbar a{display:inline-flex;align-items:center;gap:6px}
+#topbar a .ico{width:16px;height:16px;opacity:.85}
+.cta{display:inline-flex;align-items:center;gap:8px}
+.cb-nav{display:grid;place-items:center}.cb-nav .ico{width:22px;height:22px}
+.x{display:grid;place-items:center}.x .ico{width:18px;height:18px}
+.key .ico{width:24px;height:24px}
+.tag .ico,.unlocked .ico{width:15px;height:15px}

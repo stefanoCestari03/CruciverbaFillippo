@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0d0b1e">
   <title>Il Cruciverba di Filippo – Dottore in Infermieristica</title>
   <meta name="description" content="Il cruciverba di Filippo, Dottore in Infermieristica: 15 parole, 15 storie da sbloccare.">
-  <meta property="og:title" content="🎓 Il Cruciverba di Filippo">
+  <meta property="og:title" content="Il Cruciverba di Filippo">
   <meta property="og:description" content="Risolvi il cruciverba e sblocca le storie leggendarie del neo Dottore in Infermieristica.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23f4c95d'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='800' font-size='20' fill='%231a1633'%3EF%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -26,16 +26,16 @@
       <p class="kicker">Edizione speciale · Laurea in Infermieristica</p>
       <h1>Il Cruciverba<br>di <span>Filippo</span></h1>
       <p class="lead">15 parole, 15 storie leggendarie.<br>Risolvi una parola e sblocchi la sua storia.</p>
-      <a class="cta" href="#gioco">Inizia a giocare ↓</a>
+      <a class="cta" href="#gioco">Inizia a giocare <i data-icon="down"></i></a>
     </div>
     <div class="scroll-hint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- PROGRESSO -->
   <nav id="topbar" aria-label="Navigazione">
-    <a href="#gioco">🧩 Gioco</a>
-    <a href="#storie">📖 Storie</a>
-    <a href="#quiz">🎯 Quiz</a>
+    <a href="#gioco"><i data-icon="grid"></i>Gioco</a>
+    <a href="#storie"><i data-icon="book"></i>Storie</a>
+    <a href="#quiz"><i data-icon="target"></i>Quiz</a>
     <div class="progress" aria-label="Progresso"><i id="progressFill"></i><b id="progressTxt">0/15</b></div>
   </nav>
 
@@ -50,17 +50,17 @@
       </div>
 
       <div id="cluebar" class="cluebar">
-        <button id="prevClue" class="cb-nav" aria-label="Definizione precedente">‹</button>
+        <button id="prevClue" class="cb-nav" aria-label="Definizione precedente"><i data-icon="left"></i></button>
         <div class="cb-text" id="clueText">Tocca una casella per iniziare</div>
-        <button id="nextClue" class="cb-nav" aria-label="Definizione successiva">›</button>
+        <button id="nextClue" class="cb-nav" aria-label="Definizione successiva"><i data-icon="right"></i></button>
       </div>
 
       <div class="tools">
-        <button id="zoomBtn"><i>🔍</i>Zoom</button>
-        <button id="hintBtn"><i>💡</i>Lettera</button>
-        <button id="checkBtn"><i>✔️</i>Controlla</button>
-        <button id="revealBtn"><i>👀</i>Parola</button>
-        <button id="listBtn"><i>📋</i>Elenco</button>
+        <button id="zoomBtn"><i data-icon="zoom"></i>Zoom</button>
+        <button id="hintBtn"><i data-icon="bulb"></i>Lettera</button>
+        <button id="checkBtn"><i data-icon="check"></i>Controlla</button>
+        <button id="revealBtn"><i data-icon="eye"></i>Parola</button>
+        <button id="listBtn"><i data-icon="list"></i>Elenco</button>
       </div>
 
       <div id="keyboard" class="keyboard" aria-label="Tastiera"></div>
@@ -88,26 +88,26 @@
     </section>
 
     <footer class="footer">
-      <p>Con affetto (e zero rispetto) dai tuoi amici 🍻</p>
-      <p class="tiny">Congratulazioni, Dottor Filippo! 🎓🩺</p>
+      <p>Con affetto (e zero rispetto) dai tuoi amici</p>
+      <p class="tiny">Congratulazioni, Dottor Filippo!</p>
     </footer>
   </main>
 
   <!-- Elenco definizioni -->
   <dialog id="listDlg" class="sheet">
-    <div class="sheet-head"><h3>Definizioni</h3><button class="x" data-close aria-label="Chiudi">✕</button></div>
+    <div class="sheet-head"><h3>Definizioni</h3><button class="x" data-close aria-label="Chiudi"><i data-icon="x"></i></button></div>
     <div class="sheet-body">
-      <h4>Orizzontali →</h4><ol id="listA"></ol>
-      <h4>Verticali ↓</h4><ol id="listD"></ol>
+      <h4>Orizzontali</h4><ol id="listA"></ol>
+      <h4>Verticali</h4><ol id="listD"></ol>
     </div>
   </dialog>
 
   <!-- Storia sbloccata -->
   <dialog id="storyDlg" class="sheet story-dlg">
-    <div class="sheet-head"><span id="sdPlace" class="tag"></span><button class="x" data-close aria-label="Chiudi">✕</button></div>
+    <div class="sheet-head"><span id="sdPlace" class="tag"></span><button class="x" data-close aria-label="Chiudi"><i data-icon="x"></i></button></div>
     <div class="sheet-body">
-      <div id="sdEmoji" class="big-emoji"></div>
-      <p class="unlocked">🔓 Storia sbloccata</p>
+      <div id="sdIcon" class="big-icon"></div>
+      <p class="unlocked"><i data-icon="unlock"></i>Storia sbloccata</p>
       <h3 id="sdWord" class="sd-word"></h3>
       <h4 id="sdTitle"></h4>
       <p id="sdStory"></p>
@@ -118,10 +118,10 @@
   <!-- Finale -->
   <dialog id="winDlg" class="sheet win-dlg">
     <div class="sheet-body">
-      <div class="big-emoji">🎓</div>
+      <div class="big-icon"><i data-icon="cap"></i></div>
       <h3>Complimenti, Dottore!</h3>
       <p>Hai risolto tutto il cruciverba e sbloccato tutte le storie. Ora non ti resta che il quiz finale.</p>
-      <a class="primary" href="#quiz" data-close>Vai al quiz 🎯</a>
+      <a class="primary" href="#quiz" data-close>Vai al quiz</a>
     </div>
   </dialog>
 

@@ -1,4 +1,5 @@
 import { GRID, WORDS, QUIZ } from "./data.js";
+import { icon, hydrateIcons } from "./icons.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const STORE = "cruciverba-filippo-v1";
@@ -165,20 +166,20 @@ function onSolved(w) {
     state.seen.add(w.id);
     burst(60);
     setTimeout(() => openStory(w), 650);
-  } else toast(`✅ ${w.w}!`);
+  } else toast(`${w.w}: risolta`);
   if (state.solved.size === WORDS.length) setTimeout(() => { burst(300); $("#winDlg").showModal(); }, 1600);
   save();
 }
 
 /* ================= TASTIERA ================= */
 function buildKeyboard() {
-  const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM⌫"];
+  const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM<"];
   rows.forEach(r => {
     const row = document.createElement("div"); row.className = "krow";
     [...r].forEach(ch => {
       const b = document.createElement("button"); b.className = "key"; b.type = "button";
-      b.textContent = ch; if (ch === "⌫") { b.classList.add("wide"); b.setAttribute("aria-label", "Cancella"); }
-      b.addEventListener("pointerdown", e => { e.preventDefault(); vibrate(); ch === "⌫" ? backspace() : typeLetter(ch); });
+      if (ch === "<") { b.innerHTML = icon("backspace"); b.classList.add("wide"); b.setAttribute("aria-label", "Cancella"); } else b.textContent = ch;
+      b.addEventListener("pointerdown", e => { e.preventDefault(); vibrate(); ch === "<" ? backspace() : typeLetter(ch); });
       row.appendChild(b);
     });
     $("#keyboard").appendChild(row);
@@ -215,7 +216,7 @@ function bindTools() {
     const w = wordOf() || WORDS[ORDER.find(i => !state.solved.has(i))];
     if (!w) return;
     const k = w.keys.find(k => cells.get(k).val !== cells.get(k).ans);
-    if (!k) return toast("Questa parola è già giusta 👌");
+    if (!k) return toast("Questa parola è già corretta");
     const c = cells.get(k); c.val = c.ans; c.revealed = true; paintCell(c);
     state.dir = w.d; setActive(k, w.d); checkSolved(c); render(); save();
   };
@@ -223,7 +224,7 @@ function bindTools() {
     const w = wordOf(); if (!w) return toast("Seleziona una parola");
     let wrong = 0;
     w.keys.forEach(k => { const c = cells.get(k); if (c.val && c.val !== c.ans) { wrong++; c.el.classList.add("wrong"); setTimeout(() => c.el.classList.remove("wrong"), 1400); } });
-    toast(wrong ? `❌ ${wrong} lettere sbagliate` : (isSolved(w) ? "✅ Perfetta!" : "👍 Finora tutto giusto"));
+    toast(wrong ? `${wrong} ${wrong === 1 ? "lettera sbagliata" : "lettere sbagliate"}` : (isSolved(w) ? "Parola corretta" : "Finora tutto corretto"));
   };
   $("#revealBtn").onclick = () => {
     const w = wordOf(); if (!w) return toast("Seleziona una parola");
@@ -269,14 +270,14 @@ function buildStories() {
     card.innerHTML = `
       <div class="face front">
         <div class="place"></div>
-        <div class="emo">${w.emoji}</div>
+        <div class="emo">${icon(w.icon)}</div>
         <div><div class="w"></div><div class="hint"></div></div>
       </div>
-      <div class="face back"><h4>${w.emoji} ${w.title}</h4><p>${w.story}</p></div>
+      <div class="face back"><h4>${w.title}</h4><p>${w.story}</p></div>
       <div class="shine"></div>`;
     card.addEventListener("click", () => {
       if (card.classList.contains("locked")) {
-        toast(`🔒 Risolvi il ${w.n} ${w.d === "A" ? "orizzontale" : "verticale"}`);
+        toast(`Risolvi prima il ${w.n} ${w.d === "A" ? "orizzontale" : "verticale"}`);
         gotoWord(id); $("#gioco").scrollIntoView({ behavior: "smooth" });
       } else card.classList.toggle("flip");
     });
@@ -291,7 +292,7 @@ function updateCard(id, animate) {
   card.classList.toggle("locked", !open);
   $(".place", card).textContent = open ? w.place : `${w.n} ${w.d === "A" ? "orizzontale" : "verticale"}`;
   $(".w", card).textContent = open ? w.w : "•".repeat(w.w.length);
-  $(".hint", card).textContent = open ? "Tocca per leggere ↻" : "🔒 Da sbloccare";
+  $(".hint", card).innerHTML = open ? `${icon("rotate")}Tocca per leggere` : `${icon("lock")}Da sbloccare`;
   if (animate) { card.classList.remove("just"); void card.offsetWidth; card.classList.add("just"); }
 }
 function tilt(el) {
@@ -306,8 +307,8 @@ function tilt(el) {
   el.addEventListener("click", () => el.style.transform = "");
 }
 function openStory(w) {
-  $("#sdEmoji").textContent = w.emoji;
-  $("#sdPlace").textContent = "📍 " + w.place;
+  $("#sdIcon").innerHTML = icon(w.icon);
+  $("#sdPlace").innerHTML = icon("pin") + w.place;
   $("#sdWord").textContent = w.w;
   $("#sdTitle").textContent = w.title;
   $("#sdStory").textContent = w.story;
@@ -337,7 +338,8 @@ function buildQuiz() {
     d.appendChild(fb); list.appendChild(d);
     const show = picked => {
       btns.forEach((b, k) => { b.classList.add(opts[k].fake ? "fake" : "real"); $(".lbl", b).textContent = opts[k].fake ? "Inventata" : "Vera"; });
-      fb.textContent = picked ? "✅ Esatto, questa era inventata!" : "❌ Ahia, quella era vera! È successo davvero.";
+      fb.className = "fb " + (picked ? "ok" : "ko");
+      fb.innerHTML = picked ? `${icon("check")}Esatto, questa era inventata.` : `${icon("x")}No: quella è successa davvero.`;
     };
     d._show = show;
     if (i in state.quiz) show(state.quiz[i]);
@@ -355,7 +357,7 @@ function updateScore() {
   const el = $("#score");
   if (!done) { el.textContent = ""; return; }
   let msg = `Punteggio: ${ok}/${done}`;
-  if (done === QUIZ.length) msg += ok === QUIZ.length ? " 🏆 Conosci Filippo meglio di sua madre!" : ok >= 5 ? " 🍻 Amico vero!" : " 🤔 Ma lo conosci davvero?";
+  if (done === QUIZ.length) msg += ok === QUIZ.length ? " — Conosci Filippo meglio di sua madre." : ok >= 5 ? " — Amico vero." : " — Ma lo conosci davvero?";
   el.textContent = msg;
 }
 
@@ -401,6 +403,7 @@ function observeReveal() {
 }
 
 /* ================= AVVIO ================= */
+hydrateIcons();
 load();
 buildGrid();
 cells.forEach(c => { paintCell(c); checkSolved(c, true); });
